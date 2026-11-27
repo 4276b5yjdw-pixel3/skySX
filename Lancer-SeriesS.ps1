@@ -14,7 +14,11 @@
 #   -Resolution  la taille d'ecran annoncee au jeu (1920x1080 par defaut ; sans elle, 3840x2160)
 #   -GameDir     le dossier de ta copie du jeu (game_scarlett_master.exe) ; par defaut
 #                VICTORY_GAME_DIR, sinon le dossier "gta vi" a cote de ce depot
+#   -SmoothMotion  NVIDIA Smooth Motion (generation d'images du pilote, RTX 40/50) : le jeu tourne
+#                par une copie, victory-sm.exe, la seule pour qui le pilote l'active
+#                (tools\smooth-motion) ; victory.exe reste sans, pour comparer
 param([switch]$RayTracing, [switch]$Windowed, [switch]$SkipWarm, [switch]$PreloadOnly, [switch]$FullWarm,
+    [switch]$SmoothMotion,
     [string]$Resolution = '1920x1080',
     [ValidateSet('series-s', 'series-x')][string]$Console = 'series-s',
     [string]$GameDir = $(if ($env:VICTORY_GAME_DIR) { $env:VICTORY_GAME_DIR } else { Join-Path (Split-Path $PSScriptRoot) 'gta vi' }))
@@ -96,8 +100,18 @@ try {
     # Tailles acceptees : 1280x720, 1664x936, 1920x1080, 2560x1440, 3840x2160.
     $env:VICTORY_OUTPUT = $Resolution
     $env:VICTORY_LOG_FILE = Join-Path $logs ("game-{0:yyyyMMdd-HHmmss}.log" -f (Get-Date))
-    Write-Host "Jeu en $Console. Journal : $env:VICTORY_LOG_FILE"
-    & $victory run $exe --console $Console --execute
+    $game = $victory
+    if ($SmoothMotion) {
+        # La meme build sous un autre nom : le pilote range Smooth Motion par nom d'exe.
+        $game = Join-Path (Split-Path $victory) 'victory-sm.exe'
+        if (-not (Test-Path $game) -or (Get-Item $game).LastWriteTimeUtc -lt (Get-Item $victory).LastWriteTimeUtc) {
+            Copy-Item $victory $game -Force
+        }
+        $tool = Join-Path $repo 'tools\smooth-motion\target\release\smooth-motion.exe'
+        if (Test-Path $tool) { & $tool victory-sm.exe on } else { Write-Host "Pas de $tool : Smooth Motion a activer dans l'application NVIDIA pour victory-sm.exe." }
+    }
+    Write-Host "Jeu en $Console$(if ($SmoothMotion) { ' avec Smooth Motion' }). Journal : $env:VICTORY_LOG_FILE"
+    & $game run $exe --console $Console --execute
 } finally {
     Pop-Location
 }

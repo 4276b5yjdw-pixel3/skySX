@@ -1,0 +1,13 @@
+[package]
+name = "smooth-motion"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Turns NVIDIA Smooth Motion on or off for one executable (NVAPI DRS, Profile Inspector's setting ids)"
+
+# A tool of skySX, outside Vice-Tay's workspace.
+[workspace]
+
+[dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }
