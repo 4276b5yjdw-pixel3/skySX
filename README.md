@@ -10,7 +10,10 @@
 
 ## Ce qu'on a changé par rapport à Vice-Tay
 
-**Le code de Vice-Tay n'est pas modifié** (base `a252348`). Tout passe par ses propres réglages (`VICTORY_*`), dans le script `Lancer-SeriesS.ps1` :
+Base : Vice-Tay `a252348`. Le code de Vice-Tay n'a qu'**un seul correctif** :
+- **Le plafond de RAM (`WINDOW_BUDGET_MB`) marche vraiment.** Avant, Vice-Tay ne comptait que les copies qu'il avait le droit de lâcher. Le plafond n'agissait donc jamais : on mesurait 3,9 à 4,7 Go de copies sous un plafond de 2 Go. Maintenant, toutes les copies comptent, et les plus vieilles dont plus rien ne se sert sont lâchées. Correctif repris de [LooperSalty/AnyXboxX#466](https://github.com/LooperSalty/AnyXboxX/pull/466), écrit par KainanP.
+
+Tout le reste passe par les propres réglages de Vice-Tay (`VICTORY_*`), dans le script `Lancer-SeriesS.ps1` :
 
 | Réglage | Ce qu'il fait |
 |---|---|
@@ -23,12 +26,35 @@
 | `PIPELINE_BOOK=1` | Note chaque pipeline créé par le jeu, pour le compiler à l'avance. |
 | `PANEL=1` | Panneau de performances : FPS, GPU, CPU, VRAM, RAM. F3 le cache. |
 
-**Mesuré** sur le PC ci-dessus, en Series X 1080p :
+## Mesures : Series S ou Series X ?
 
-| | |
-|---|---|
-| Images/s en se déplaçant | **15 à 17** (contre 2,8 avec Vice-Tay en 4K) |
-| VRAM utilisée | **environ 6 Go** sur les 8 de la carte |
+Ces mesures sont tirées des journaux du jeu, qui notent les images/s toutes les 5 secondes, sur notre PC, en 1080p. Les chiffres ne comptent que les moments dans le monde, sans les écrans de chargement.
+
+| | Series S (12 min) | Series X (15 min) | **Series S optimisée (39 min)** | Series X optimisée (7 min) |
+|---|---|---|---|---|
+| Images/s (médiane) | 16,4 | 15,4 | **16,1** | 11,0 |
+| Images/s, minute par minute | 13 à 18 | 15 à 16 | **16 à 18** | 14 à 15,6, puis chute jusqu'à 0,4 |
+| 10 % des moments les plus lents | 7,7 | 10,8 | **11,5** | 1,2 |
+| Images de plus de 100 ms | 2 par min | 0,9 par min | **0,9 par min** | 4,4 par min |
+| Objets dessinés par image | 3 000 | 4 700 | 3 900 | 4 300 |
+| RAM du jeu (médiane / max) | 20,4 / 22,0 Go | 22,7 / 23,5 Go | 21,3 / 23,0 Go | 22,3 / 23,8 Go |
+| Mémoire réservable restante, au plus bas | 2,9 Go | 0,35 Go | **2,1 Go** | 0,3 Go |
+| VRAM (médiane / max) | 5,7 / 5,7 Go | 5,8 / 6,0 Go | 6,0 / 6,1 Go | 5,9 / 6,1 Go |
+| Plantages | 0 | 0 | 0 | 0 |
+
+« Optimisée » veut dire avec le correctif RAM et les ombres baissées (voir plus bas).
+
+**Sur une machine de 32 Go, joue en Series S.** Elle donne les mêmes images/s que la X, elle est plus régulière, et elle a tenu 39 minutes avec de la mémoire en réserve. La Series X demande environ 2,3 Go de RAM de plus. Avec 32 Go, il ne reste alors que 0,3 Go de mémoire réservable, au bord du plantage.
+
+À titre de comparaison, Vice-Tay en 4K Series X tournait à 2,8 images/s sur ce PC.
+
+## Ombres baissées (optionnel)
+
+Les réglages d'ombres du jeu sont dans son fichier `settings.xml`, dans `%LOCALAPPDATA%\victory-vicetay\data\7952987A\storage\settings\`. Nous y avons :
+- désactivé les ombres secondaires : `shadowParticleShadows`, `shadowAlphaTintedShadows` et `rtDynamicShadows` à `false` ;
+- baissé la qualité des ombres principales, en ajoutant `directionalShadowQuality` (soleil) et `localShadowQuality` (lampes) à `0.000000` dans `<advancedGraphics>`.
+
+Le jeu connaît ces deux derniers réglages mais ne les écrit pas dans son fichier : leur effet exact n'est pas encore mesuré. Sauvegarde le fichier avant de le modifier.
 
 ## Installer
 
@@ -64,10 +90,13 @@ Le cache, les sauvegardes et les journaux sont dans `%LOCALAPPDATA%\victory-vice
 
 ## Limites connues
 
-- **RAM** : en Series X, le jeu prend environ 22 Go. Avec 32 Go, garde un fichier d'échange géré par Windows. La Series S demande moins de mémoire que la Series X.
+- **RAM** : le jeu prend 20 à 23 Go. Avec 32 Go, garde un fichier d'échange géré par Windows, d'au moins 16 Go si tu joues en Series X.
+- **Processeur** : c'est lui qui limite sur ce PC. Il passe environ 50 ms par image à préparer le travail de la carte graphique, qui n'est utilisée qu'à moitié.
 - **VRAM** : sur une carte de 8 Go, Windows ne donne qu'environ 6,5 à 7 Go. Ne monte pas `TEXTURE_ROOM_PERCENT` : on a mesuré que la carte dépassait alors son budget.
 - **Series S** : les indications de touches peuvent paraître petites (en cours d'étude).
 
 ## Licence et crédits
 
-GPL-3.0-or-later, comme Vice-Tay (`LICENSE`). Tout le travail sur l'émulateur vient de Vice-Tay et de ceux qu'il crédite : voir [README-Vice-Tay.md](README-Vice-Tay.md). skySX y ajoute seulement les scripts de lancement et leurs réglages.
+GPL-3.0-or-later, comme Vice-Tay (`LICENSE`). Tout le travail sur l'émulateur vient de Vice-Tay et de ceux qu'il crédite : voir [README-Vice-Tay.md](README-Vice-Tay.md). skySX y ajoute les scripts de lancement, leurs réglages et le correctif RAM de KainanP.
+
+Une version avec NVIDIA Smooth Motion existe dans un dépôt à part : [skySX-SmoothMotion](https://github.com/4276b5yjdw-pixel3/skySX-SmoothMotion).
