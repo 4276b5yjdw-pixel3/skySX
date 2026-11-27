@@ -23,7 +23,12 @@
 | `PIPELINE_BOOK=1` | Note chaque pipeline créé par le jeu, pour le compiler à l'avance. |
 | `PANEL=1` | Panneau de performances : FPS, GPU, CPU, VRAM, RAM. F3 le cache. |
 
-**Mesuré** sur le PC ci-dessus, en Series X 1080p, en intérieur : environ **17 images/s**. À comparer à 2,8 images/s avec Vice-Tay en 4K.
+**Mesuré** sur le PC ci-dessus, en Series X 1080p :
+
+| | |
+|---|---|
+| Images/s en se déplaçant | **15 à 17** (contre 2,8 avec Vice-Tay en 4K) |
+| VRAM utilisée | **environ 6 Go** sur les 8 de la carte |
 
 ## Installer
 
