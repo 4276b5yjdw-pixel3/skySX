@@ -1,4 +1,4 @@
-# skySX-SmoothMotion
+# skySX (branche smooth-motion)
 
 > **La version de [skySX](https://github.com/4276b5yjdw-pixel3/skySX) avec NVIDIA Smooth Motion**, la génération d'images du pilote (RTX 40 et 50). On peut y lancer les 4 versions pour les comparer : Series S et Series X, avec et sans Smooth Motion.
 
@@ -142,4 +142,4 @@ Le cache, les sauvegardes et les journaux sont dans `%LOCALAPPDATA%\victory-vice
 
 GPL-3.0-or-later, comme Vice-Tay (`LICENSE`). Tout le travail sur l'émulateur vient de Vice-Tay et de ceux qu'il crédite : voir [README-Vice-Tay.md](README-Vice-Tay.md). skySX y ajoute les scripts de lancement, leurs réglages et le correctif RAM de KainanP.
 
-La version sans Smooth Motion : [skySX](https://github.com/4276b5yjdw-pixel3/skySX). Le code NVAPI de `tools\smooth-motion` vient du launcher d'AnyXboxX (`crates/anyxboxx-launcher/src/smooth_motion.rs`).
+La version sans Smooth Motion : la branche [`main`](https://github.com/4276b5yjdw-pixel3/skySX). Le code NVAPI de `tools\smooth-motion` vient du launcher d'AnyXboxX (`crates/anyxboxx-launcher/src/smooth_motion.rs`).
