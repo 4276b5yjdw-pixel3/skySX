@@ -1,9 +1,10 @@
 # skySX
 
-**skySX** est notre version de [Vice-Tay](https://github.com/TaynanGT/Vice-Tay) (lui-même basé sur [VIctory](https://github.com/Marvisak/VIctory)). Elle sert à jouer à la version Xbox Series du jeu sur PC, en **Series X** ou en **Series S**, réglée pour un PC milieu de gamme :
-- RTX 5060 8 Go ;
-- i5-12400F (6 cœurs, 12 fils) ;
-- 32 Go de RAM.
+**skySX** est notre version de [Vice-Tay](https://github.com/TaynanGT/Vice-Tay) (lui-même basé sur [VIctory](https://github.com/Marvisak/VIctory)). Elle sert à jouer à la version Xbox Series du jeu sur PC, en **Series X** ou en **Series S**.
+
+> **Notre machine : tout ici tourne et a été mesuré sur une NVIDIA GeForce RTX 5060 8 Go et un Intel Core i5-12400F (6 cœurs, 12 fils), avec 32 Go de RAM, sous Windows 11.**
+>
+> Les réglages (multicœur, réserves de la carte, RAM) sont faits pour cette config. Sur une autre machine, ils peuvent demander des ajustements.
 
 **Aucun fichier, code ou élément du jeu n'est dans ce dépôt.** Il te faut ta propre copie du jeu (version Xbox Series 1.0.2.1). skySX n'est ni affilié ni approuvé par le développeur ou l'éditeur du jeu.
 
