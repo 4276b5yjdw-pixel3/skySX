@@ -1,4 +1,6 @@
-# skySX
+# skySX-SmoothMotion
+
+> **La version de [skySX](https://github.com/4276b5yjdw-pixel3/skySX) avec NVIDIA Smooth Motion**, la génération d'images du pilote (RTX 40 et 50). On peut y lancer les 4 versions pour les comparer : Series S et Series X, avec et sans Smooth Motion.
 
 **skySX** est notre version de [Vice-Tay](https://github.com/TaynanGT/Vice-Tay) (lui-même basé sur [VIctory](https://github.com/Marvisak/VIctory)). Elle sert à jouer à la version Xbox Series du jeu sur PC, en **Series X** ou en **Series S**.
 
@@ -47,6 +49,47 @@ Ces mesures sont tirées des journaux du jeu, qui notent les images/s toutes les
 **Sur une machine de 32 Go, joue en Series S.** Elle donne les mêmes images/s que la X, elle est plus régulière, et elle a tenu 39 minutes avec de la mémoire en réserve. La Series X demande environ 2,3 Go de RAM de plus. Avec 32 Go, il ne reste alors que 0,3 Go de mémoire réservable, au bord du plantage.
 
 À titre de comparaison, Vice-Tay en 4K Series X tournait à 2,8 images/s sur ce PC.
+
+## NVIDIA Smooth Motion
+
+Smooth Motion est la génération d'images du **pilote** NVIDIA, sur les RTX 40 et 50. Le pilote insère une image calculée entre deux images du jeu : il y a deux fois plus d'images affichées, mais le jeu ne réagit pas plus vite. Ce n'est **pas** le DLSS Frame Generation. Il marche avec les jeux DirectX 11, DirectX 12 et Vulkan, et Vice-Tay utilise DirectX 12.
+
+**Comment on l'active pour une seule version :**
+- Le pilote garde le réglage **par nom d'exe**. Avec `-SmoothMotion`, le jeu tourne donc avec une copie de la même build, `target\diagictory-sm.exe`.
+- `tools\smooth-motion` active Smooth Motion pour ce seul nom. `victory.exe` reste sans, ce qui permet de comparer les deux.
+- Pour compiler l'outil :
+  ```
+  cd tools\smooth-motion
+  cargo build --release
+  ```
+
+**Officiel ou pas :**
+- NVIDIA ne publie aucune API pour activer Smooth Motion depuis une application sous Windows. La seule méthode officielle est l'application NVIDIA : Graphisme, Paramètres de programme, ajouter `victory-sm.exe`, puis Smooth Motion activé.
+- L'outil écrit les identifiants de réglage de NVIDIA Profile Inspector, que NVIDIA ne documente pas et peut changer.
+- Sans droits administrateur, le pilote refuse le réglage « API autorisées », qui garde alors sa valeur par défaut. Si Smooth Motion ne s'active pas, passe par l'application NVIDIA.
+
+| Version | Lancement |
+|---|---|
+| Series S | `Lancer-SeriesS.cmd` |
+| Series S + Smooth Motion | `Lancer-SeriesS.cmd -SmoothMotion` |
+| Series X | `Lancer-SeriesX.cmd` |
+| Series X + Smooth Motion | `Lancer-SeriesX.cmd -SmoothMotion` |
+
+### Premières mesures avec Smooth Motion
+
+| | Series S optimisée (39 min) | Series X optimisée (7 min) | **Series X + Smooth Motion** (3 min) | **Series S + Smooth Motion** (3 min) |
+|---|---|---|---|---|
+| Images/s calculées par le jeu (médiane) | 16,1 | 11,0 | 3,8 | 12,5 |
+| 10 % des moments les plus lents | 11,5 | 1,2 | 0,6 | 1,8 |
+| RAM du jeu (médiane / max) | 21,3 / 23,0 Go | 22,3 / 23,8 Go | 22,1 / 23,1 Go | 20,4 / 21,0 Go |
+| Mémoire réservable restante, au plus bas | 2,1 Go | 0,3 Go | 0,4 Go | 4,6 Go |
+| VRAM (médiane / max) | 6,0 / 6,1 Go | 5,9 / 6,1 Go | 5,8 / 6,1 Go | 5,7 / 6,1 Go |
+
+**Record : 38 FPS affichés par le panneau sur l'écran de chargement**, avec 9 dessins par image et 3,6 Go de VRAM, dans une partie avec Smooth Motion. Le panneau n'avait encore jamais dépassé la limite de 30 images/s du jeu. C'est un pic instantané : les moyennes sur 5 secondes du journal restent à 32 au plus, dans toutes nos parties.
+
+**Limites de ces mesures :**
+- Le journal compte les images que le **jeu** calcule. Il ne voit pas celles que le pilote ajoute : pour elles, il faut le compteur de l'application NVIDIA.
+- Les parties avec Smooth Motion ne durent que 3 minutes dans le monde, surtout le début, qui est la phase la plus lourde. Des parties plus longues restent à faire.
 
 ## Ombres baissées (optionnel)
 
@@ -99,4 +142,4 @@ Le cache, les sauvegardes et les journaux sont dans `%LOCALAPPDATA%\victory-vice
 
 GPL-3.0-or-later, comme Vice-Tay (`LICENSE`). Tout le travail sur l'émulateur vient de Vice-Tay et de ceux qu'il crédite : voir [README-Vice-Tay.md](README-Vice-Tay.md). skySX y ajoute les scripts de lancement, leurs réglages et le correctif RAM de KainanP.
 
-Une version avec NVIDIA Smooth Motion existe dans un dépôt à part : [skySX-SmoothMotion](https://github.com/4276b5yjdw-pixel3/skySX-SmoothMotion).
+La version sans Smooth Motion : [skySX](https://github.com/4276b5yjdw-pixel3/skySX). Le code NVAPI de `tools\smooth-motion` vient du launcher d'AnyXboxX (`crates/anyxboxx-launcher/src/smooth_motion.rs`).
