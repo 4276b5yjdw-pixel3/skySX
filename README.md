@@ -99,4 +99,4 @@ Le cache, les sauvegardes et les journaux sont dans `%LOCALAPPDATA%\victory-vice
 
 GPL-3.0-or-later, comme Vice-Tay (`LICENSE`). Tout le travail sur l'émulateur vient de Vice-Tay et de ceux qu'il crédite : voir [README-Vice-Tay.md](README-Vice-Tay.md). skySX y ajoute les scripts de lancement, leurs réglages et le correctif RAM de KainanP.
 
-Une version avec NVIDIA Smooth Motion existe dans un dépôt à part : [skySX-SmoothMotion](https://github.com/4276b5yjdw-pixel3/skySX-SmoothMotion).
+Une version avec NVIDIA Smooth Motion est sur la branche [`smooth-motion`](https://github.com/4276b5yjdw-pixel3/skySX/tree/smooth-motion).
